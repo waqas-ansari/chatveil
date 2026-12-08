@@ -44,13 +44,15 @@ html[data-chatveil-hover][data-chatveil-previews] #pane-side :is([role="row"], [
 
 /* ---------- Contact & group names ---------- */
 html[data-chatveil-names] #pane-side span[dir="auto"][title],
-html[data-chatveil-names] #main header span[dir="auto"],
+/* Header: name AND the line under it ("last seen", "typing…", group member list).
+   Every text span except icons, which WhatsApp draws as <svg>. */
+html[data-chatveil-names] #main header span:not([data-icon], :has(svg, img)),
 html[data-chatveil-names] #main span[dir="auto"]:is([aria-label], [role="button"]):not(header *, footer *) {
   filter: blur(var(--chatveil-blur));
   transition: var(--chatveil-ease);
 }
 html[data-chatveil-hover][data-chatveil-names] #pane-side :is([role="row"], [role="listitem"]):hover span[dir="auto"][title],
-html[data-chatveil-hover][data-chatveil-names] #main header:hover span[dir="auto"],
+html[data-chatveil-hover][data-chatveil-names] #main header:hover span,
 html[data-chatveil-hover][data-chatveil-names] #main :is([role="row"], [data-id]):hover span[dir="auto"] {
   filter: none;
 }

@@ -2,3 +2,6 @@ dist/
 .DS_Store
 *.pem
 *.crx
+
+# Raw screenshots of real chats: never commit
+screenshots/
