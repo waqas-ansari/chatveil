@@ -63,6 +63,7 @@ Requirements: Python 3 (standard library only) and `zip`.
 python3 scripts/audit.py       # privacy audit
 python3 scripts/make_icons.py  # regenerate icons
 ./scripts/package.sh           # audit + build dist/chatveil-<version>.zip for the Web Store
+./scripts/render_store_assets.sh  # render store/ promo images (needs Google Chrome)
 ```
 
 ```
@@ -73,7 +74,8 @@ src/
   content/privacy.css         ALL WhatsApp selectors live here
   background/service-worker.js keyboard shortcuts
   popup/                      toolbar popup UI
-scripts/                      audit, icons, packaging
+scripts/                      audit, icons, packaging, store images
+store/                        Chrome Web Store promo images and their HTML sources (not shipped)
 ```
 
 ### When WhatsApp changes its layout

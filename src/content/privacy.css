@@ -114,7 +114,7 @@ html[data-chatveil-shield] body::after {
   text-align: center;
   font: 600 18px/1.6 system-ui, sans-serif;
   color: #fff;
-  background: rgba(17, 27, 33, 0.85);
+  background: rgba(15, 23, 42, 0.88);
 }
 
 @media (prefers-reduced-motion: reduce) {

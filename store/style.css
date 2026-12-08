@@ -1,0 +1,26 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { overflow: hidden; }
+body {
+  font-family: -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  background: radial-gradient(120% 140% at 0% 0%, #6366f1 0%, #4338ca 55%, #312e81 100%);
+  display: flex;
+  align-items: center;
+}
+.logo { border-radius: 22%; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35); flex: none; }
+h1 { font-weight: 800; letter-spacing: -0.02em; }
+.tag { opacity: 0.9; font-weight: 500; }
+.pill {
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  font-weight: 600;
+}
+/* Abstract chat with blurred lines (marquee only) */
+.chat { display: flex; flex-direction: column; gap: 18px; }
+.bubble { border-radius: 18px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.bubble.in { background: rgba(255, 255, 255, 0.95); align-self: flex-start; }
+.bubble.out { background: #a5b4fc; align-self: flex-end; }
+.bar { height: 14px; border-radius: 7px; background: #64748b; filter: blur(5px); }
+.bubble.out .bar { background: #3730a3; }
