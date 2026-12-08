@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ChatVeil – Privacy Blur for WhatsApp Web",
   "short_name": "ChatVeil",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Blur messages, names, photos and media on WhatsApp Web. Reads no data, sends nothing anywhere. Free and open source.",
   "minimum_chrome_version": "111",
   "icons": {

@@ -44,13 +44,15 @@ html[data-chatveil-hover][data-chatveil-previews] #pane-side :is([role="row"], [
 
 /* ---------- Contact & group names ---------- */
 html[data-chatveil-names] #pane-side span[dir="auto"][title],
-html[data-chatveil-names] #main header span[dir="auto"],
+/* Header: name AND the line under it ("last seen", "typing…", group member list).
+   Every text span except icons, which WhatsApp draws as <svg>. */
+html[data-chatveil-names] #main header span:not([data-icon], :has(svg, img)),
 html[data-chatveil-names] #main span[dir="auto"]:is([aria-label], [role="button"]):not(header *, footer *) {
   filter: blur(var(--chatveil-blur));
   transition: var(--chatveil-ease);
 }
 html[data-chatveil-hover][data-chatveil-names] #pane-side :is([role="row"], [role="listitem"]):hover span[dir="auto"][title],
-html[data-chatveil-hover][data-chatveil-names] #main header:hover span[dir="auto"],
+html[data-chatveil-hover][data-chatveil-names] #main header:hover span,
 html[data-chatveil-hover][data-chatveil-names] #main :is([role="row"], [data-id]):hover span[dir="auto"] {
   filter: none;
 }
@@ -58,6 +60,11 @@ html[data-chatveil-hover][data-chatveil-names] #main :is([role="row"], [data-id]
 /* ---------- Profile photos ---------- */
 /* svg image: avatars with a status ring are drawn inside an <svg>. */
 html[data-chatveil-photos] #pane-side :is(img, svg image),
+/* Letter avatars (a contact's initial, drawn as text): blur the avatar column of
+   each chat row when it holds no image. Row = [aria-selected] > [data-testid] frame,
+   avatar = the frame's first column. Guard: skip it if it also holds the chat name
+   (span[title]), so a layout change can never blur a whole row. */
+html[data-chatveil-photos] #pane-side [aria-selected] > [data-testid] > div:first-child:not(:has(img, svg image, span[title])),
 html[data-chatveil-photos] #main header :is(img, svg image),
 html[data-chatveil-photos] #main img[src*="pps.whatsapp.net"],
 html[data-chatveil-photos] #app header :is(img, svg image) {
@@ -65,6 +72,7 @@ html[data-chatveil-photos] #app header :is(img, svg image) {
   transition: var(--chatveil-ease);
 }
 html[data-chatveil-hover][data-chatveil-photos] #pane-side :is([role="row"], [role="listitem"]):hover :is(img, svg image),
+html[data-chatveil-hover][data-chatveil-photos] #pane-side [aria-selected]:hover > [data-testid] > div:first-child,
 html[data-chatveil-hover][data-chatveil-photos] #app header :is(img, svg image):hover {
   filter: none;
 }
