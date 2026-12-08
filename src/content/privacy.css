@@ -1,0 +1,121 @@
+/*
+ * ChatVeil – privacy styles.
+ *
+ * Every rule is gated on a data-chatveil-* attribute on <html>, so nothing
+ * happens unless the matching setting is on. Blurring is purely visual and
+ * happens inside your browser.
+ *
+ * MAINTENANCE: WhatsApp Web changes its markup from time to time. All page
+ * selectors are in this one file. If something stops blurring, inspect the
+ * element in DevTools and update the selector in its section below. Prefer
+ * structural anchors (#pane-side, #main, role=, dir=, contenteditable) over
+ * generated class names, which change on every WhatsApp release.
+ */
+
+:root {
+  --chatveil-blur: 8px;
+  --chatveil-ease: filter 0.15s ease-out;
+}
+
+/* ---------- Messages in the open conversation ---------- */
+html[data-chatveil-messages] #main :is(.message-in, .message-out) :is(.copyable-text, .selectable-text, [data-pre-plain-text]) {
+  filter: blur(var(--chatveil-blur));
+  transition: var(--chatveil-ease);
+}
+html[data-chatveil-hover][data-chatveil-messages] #main :is(.message-in, .message-out):hover :is(.copyable-text, .selectable-text, [data-pre-plain-text]) {
+  filter: none;
+}
+
+/* ---------- Last-message previews in the chat list ---------- */
+/* The second line of every chat row (below the name row). */
+html[data-chatveil-previews] #pane-side [role="row"] [role="gridcell"] ~ div,
+html[data-chatveil-previews] #pane-side [role="listitem"] [role="gridcell"] ~ div,
+html[data-chatveil-previews] #pane-side span[title]:not([dir="auto"]) {
+  filter: blur(var(--chatveil-blur));
+  transition: var(--chatveil-ease);
+}
+html[data-chatveil-hover][data-chatveil-previews] #pane-side :is([role="row"], [role="listitem"]):hover :is([role="gridcell"] ~ div, span[title]) {
+  filter: none;
+}
+
+/* ---------- Contact & group names ---------- */
+html[data-chatveil-names] #pane-side span[dir="auto"][title],
+html[data-chatveil-names] #main header span[dir="auto"],
+html[data-chatveil-names] #main :is(.message-in, .message-out) span[dir="auto"][aria-label],
+html[data-chatveil-names] #main :is(.message-in, .message-out) span[dir="auto"][role="button"] {
+  filter: blur(var(--chatveil-blur));
+  transition: var(--chatveil-ease);
+}
+html[data-chatveil-hover][data-chatveil-names] #pane-side :is([role="row"], [role="listitem"]):hover span[dir="auto"][title],
+html[data-chatveil-hover][data-chatveil-names] #main header:hover span[dir="auto"],
+html[data-chatveil-hover][data-chatveil-names] #main :is(.message-in, .message-out):hover span[dir="auto"] {
+  filter: none;
+}
+
+/* ---------- Profile photos ---------- */
+html[data-chatveil-photos] #pane-side img,
+html[data-chatveil-photos] #main header img,
+html[data-chatveil-photos] #main :is(.message-in, .message-out) img[src*="pps.whatsapp.net"],
+html[data-chatveil-photos] #app header img {
+  filter: blur(var(--chatveil-blur));
+  transition: var(--chatveil-ease);
+}
+html[data-chatveil-hover][data-chatveil-photos] #pane-side :is([role="row"], [role="listitem"]):hover img,
+html[data-chatveil-hover][data-chatveil-photos] #app header img:hover {
+  filter: none;
+}
+
+/* ---------- Media (images, video, stickers, link previews) ---------- */
+html[data-chatveil-media] #main :is(.message-in, .message-out) :is(img, video, canvas):not([src*="pps.whatsapp.net"]),
+html[data-chatveil-media] #main :is(.message-in, .message-out) [style*="background-image"] {
+  filter: blur(calc(var(--chatveil-blur) * 2));
+  transition: var(--chatveil-ease);
+}
+html[data-chatveil-hover][data-chatveil-media] #main :is(.message-in, .message-out) :is(img, video, canvas, [style*="background-image"]):hover {
+  filter: none;
+}
+
+/* ---------- Typing box ---------- */
+html[data-chatveil-compose] #main footer [contenteditable="true"] {
+  filter: blur(var(--chatveil-blur));
+  transition: var(--chatveil-ease);
+}
+html[data-chatveil-hover][data-chatveil-compose] #main footer [contenteditable="true"]:hover,
+html[data-chatveil-compose] #main footer [contenteditable="true"]:focus-within:hover {
+  filter: none;
+}
+
+/* ---------- Whole page when the window is not focused ---------- */
+html[data-chatveil-unfocused] body > * {
+  filter: blur(calc(var(--chatveil-blur) * 2.5)) !important;
+}
+
+/* ---------- Panic shield ---------- */
+html[data-chatveil-shield] body > * {
+  filter: blur(30px) grayscale(1) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+html[data-chatveil-shield] body::after {
+  content: "ChatVeil shield is on \A Press Alt+Shift+S or use the toolbar button to unlock";
+  white-space: pre;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: 600 18px/1.6 system-ui, sans-serif;
+  color: #fff;
+  background: rgba(17, 27, 33, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --chatveil-ease: none; }
+}
+
+@media print {
+  /* Never print private content while privacy mode is on. */
+  html[data-chatveil-on] body > * { visibility: hidden !important; }
+}

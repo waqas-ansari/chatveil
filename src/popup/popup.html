@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatVeil</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon32.png" alt="" width="24" height="24">
+    <h1>ChatVeil</h1>
+    <label class="switch master" title="Turn all blurring on/off (Alt+Shift+P)">
+      <input type="checkbox" id="enabled" aria-label="Privacy blur on">
+      <span class="slider" aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <main>
+    <fieldset id="toggles">
+      <legend>Blur</legend>
+      <!-- filled by popup.js from the settings schema -->
+    </fieldset>
+
+    <div class="row strength">
+      <label for="strength">Blur strength</label>
+      <input type="range" id="strength" min="2" max="20" step="1">
+      <output id="strength-value" for="strength"></output>
+    </div>
+
+    <button type="button" id="shield">Panic shield</button>
+  </main>
+
+  <footer>
+    <p><strong>Reads nothing. Sends nothing.</strong> Blurring happens in your browser.</p>
+    <p class="keys"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> toggle · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> shield</p>
+  </footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

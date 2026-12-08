@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "ChatVeil – Privacy Blur for WhatsApp Web",
+  "short_name": "ChatVeil",
+  "version": "1.0.0",
+  "description": "Blur messages, names, photos and media on WhatsApp Web. Reads no data, sends nothing anywhere. Free and open source.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["src/shared/settings.js", "src/content/content.js"],
+      "css": ["src/content/privacy.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "ChatVeil",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "commands": {
+    "toggle-privacy": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Turn all blurring on/off"
+    },
+    "toggle-shield": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Panic shield: instantly blur the whole page"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}
