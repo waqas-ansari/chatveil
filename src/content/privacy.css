@@ -62,8 +62,9 @@ html[data-chatveil-hover][data-chatveil-names] #main :is([role="row"], [data-id]
 html[data-chatveil-photos] #pane-side :is(img, svg image),
 /* Letter avatars (a contact's initial, drawn as text): blur the avatar column of
    each chat row when it holds no image. Row = [aria-selected] > [data-testid] frame,
-   avatar = the frame's first column. */
-html[data-chatveil-photos] #pane-side [aria-selected] > [data-testid] > div:first-child:not(:has(img, svg image)),
+   avatar = the frame's first column. Guard: skip it if it also holds the chat name
+   (span[title]), so a layout change can never blur a whole row. */
+html[data-chatveil-photos] #pane-side [aria-selected] > [data-testid] > div:first-child:not(:has(img, svg image, span[title])),
 html[data-chatveil-photos] #main header :is(img, svg image),
 html[data-chatveil-photos] #main img[src*="pps.whatsapp.net"],
 html[data-chatveil-photos] #app header :is(img, svg image) {
