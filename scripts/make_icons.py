@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate ChatVeil toolbar/store icons (PNG) using only the standard library.
 
-Design: green rounded square, white chat bubble, three soft bars inside
-(the "blurred message").  Usage:  python3 scripts/make_icons.py
+Design: indigo rounded square with a white eye crossed by a slash ("hidden").
+Deliberately not green / not a speech bubble, to avoid resembling any messaging brand.
+
+Usage:  python3 scripts/make_icons.py
 """
 import math
 import struct
@@ -13,9 +15,10 @@ OUT = Path(__file__).resolve().parent.parent / "icons"
 SIZES = (16, 32, 48, 128)
 SS = 4  # supersampling factor for anti-aliasing
 
-GREEN = (0, 168, 132)
+TOP = (99, 102, 241)     # indigo-500
+BOTTOM = (67, 56, 202)   # indigo-700
+PUPIL = (49, 46, 129)    # indigo-900
 WHITE = (255, 255, 255)
-BAR = (160, 214, 200)
 
 
 def rounded_rect(x, y, x0, y0, x1, y1, r):
@@ -24,30 +27,30 @@ def rounded_rect(x, y, x0, y0, x1, y1, r):
     return (x - cx) ** 2 + (y - cy) ** 2 <= r * r
 
 
-def in_triangle(px, py, a, b, c):
-    def sign(p1, p2, p3):
-        return (p1[0] - p3[0]) * (p2[1] - p3[1]) - (p2[0] - p3[0]) * (p1[1] - p3[1])
-    p = (px, py)
-    d1, d2, d3 = sign(p, a, b), sign(p, b, c), sign(p, c, a)
-    neg = d1 < 0 or d2 < 0 or d3 < 0
-    pos = d1 > 0 or d2 > 0 or d3 > 0
-    return not (neg and pos)
+def seg_dist(px, py, ax, ay, bx, by):
+    dx, dy = bx - ax, by - ay
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
 
 
-def shade(u, v):
-    """Return RGBA for normalized coords u,v in [0,1)."""
+def shade(u, v, size):
+    """Return RGBA for normalized coords u,v in [0,1). Eye with a slash: 'hidden'."""
     if not rounded_rect(u, v, 0.0, 0.0, 1.0, 1.0, 0.22):
         return (0, 0, 0, 0)
-    # chat bubble: circle + tail
-    cx, cy, r = 0.5, 0.47, 0.31
-    in_bubble = (u - cx) ** 2 + (v - cy) ** 2 <= r * r or in_triangle(
-        u, v, (0.27, 0.66), (0.40, 0.75), (0.20, 0.84))
-    if not in_bubble:
-        return (*GREEN, 255)
-    # three "blurred text" bars
-    for (y, x0, x1) in ((0.38, 0.33, 0.67), (0.47, 0.33, 0.67), (0.56, 0.33, 0.56)):
-        if rounded_rect(u, v, x0, y - 0.03, x1, y + 0.03, 0.03):
-            return (*BAR, 255)
+    bg = tuple(round(TOP[i] + (BOTTOM[i] - TOP[i]) * v) for i in range(3))
+    d = seg_dist(u, v, 0.22, 0.22, 0.78, 0.78)
+    small = size <= 32       # thicker strokes so the toolbar icon stays legible
+    if d <= (0.06 if small else 0.045):
+        return (*WHITE, 255)
+    if d <= (0.12 if small else 0.09):   # gap around the slash
+        return (*bg, 255)
+    # almond eye: intersection of two circles
+    R, off = 0.50, 0.27
+    in_eye = (u - 0.5) ** 2 + (v - 0.5 + off) ** 2 <= R * R and (u - 0.5) ** 2 + (v - 0.5 - off) ** 2 <= R * R
+    if not in_eye:
+        return (*bg, 255)
+    if (u - 0.5) ** 2 + (v - 0.5) ** 2 <= 0.15 ** 2:
+        return (*PUPIL, 255)
     return (*WHITE, 255)
 
 
@@ -60,7 +63,7 @@ def render(size):
             acc = [0, 0, 0, 0]
             for sy in range(SS):
                 for sx in range(SS):
-                    r, g, b, a = shade((x * SS + sx + 0.5) / n, (y * SS + sy + 0.5) / n)
+                    r, g, b, a = shade((x * SS + sx + 0.5) / n, (y * SS + sy + 0.5) / n, size)
                     acc[0] += r * a
                     acc[1] += g * a
                     acc[2] += b * a
